@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F6FC;
+  --ink:#3A3848;
+  --muted:#7C7A8C;
+  --lilac:#DCD0F5;
+  --sage:#D5E6DA;
+  --blush:#F7DCE2;
+  --sky:#D8E8F4;
+  --line:#E6E1F0;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:16px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid #9C86D6;outline-offset:3px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+section{padding:88px 0 0}
+h2{font-family:var(--serif);font-weight:500;font-size:2rem;letter-spacing:-.01em;margin-bottom:32px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(248,246,252,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:var(--serif);font-size:1.1rem;white-space:nowrap}
+.menu{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{padding:6px 14px;border-radius:999px;font-size:.92rem;color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.menu a:hover{color:var(--ink);background:var(--line)}
+.menu a.active{background:var(--lilac);color:var(--ink)}
+
+/* hero */
+.hero{padding-top:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,6vw,4rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:20px}
+.hero p{color:var(--muted);max-width:46ch;font-size:1.08rem}
+.hero .btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:11px 22px;border-radius:999px;font-weight:500;font-size:.95rem;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.soft{background:var(--blush)}
+
+/* photo placeholders */
+.ph{position:relative;overflow:hidden;background:var(--lilac);display:flex;align-items:center;justify-content:center;color:rgba(58,56,72,.5);font-size:.85rem;text-align:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me{aspect-ratio:3/4;border-radius:999px 999px 28px 28px;background:linear-gradient(160deg,var(--lilac),var(--blush))}
+
+/* timeline rows */
+.row{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .when{color:var(--muted);font-size:.92rem;padding-top:3px}
+.row h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;line-height:1.35}
+.row .org{color:var(--muted);font-size:.95rem;margin-bottom:10px}
+.row ul{list-style:none}
+.row li{position:relative;padding-left:18px;margin-top:6px;font-size:.96rem}
+.row li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--lilac)}
+.sub{font-family:var(--serif);font-size:1.3rem;margin:48px 0 14px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gallery figure:nth-child(1){grid-column:span 2}
+.gallery figure:nth-child(4){grid-column:span 2}
+.gallery .ph{aspect-ratio:4/3;border-radius:22px}
+.gallery figure:nth-child(1) .ph,.gallery figure:nth-child(4) .ph{aspect-ratio:16/9}
+.gallery figure:nth-child(2) .ph{background:var(--sage)}
+.gallery figure:nth-child(3) .ph{background:var(--blush)}
+.gallery figure:nth-child(4) .ph{background:var(--sky)}
+.gallery figure:nth-child(5) .ph{background:var(--lilac)}
+.gallery figure:nth-child(6) .ph{background:var(--sage)}
+figcaption{margin-top:10px;font-size:.92rem;color:var(--muted);padding:0 4px}
+
+/* interests */
+.interests{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.interests .ph{aspect-ratio:1;border-radius:50%}
+.interests figure:nth-child(1) .ph{background:var(--blush)}
+.interests figure:nth-child(2) .ph{background:var(--sky)}
+.interests figure:nth-child(3) .ph{background:var(--sage)}
+.interests figure:nth-child(4) .ph{background:var(--lilac)}
+.interests figcaption{text-align:center}
+
+/* contact */
+.contact{background:linear-gradient(160deg,var(--lilac),var(--blush));border-radius:32px;padding:56px 32px;text-align:center}
+.contact p{max-width:44ch;margin:-12px auto 28px;color:rgba(58,56,72,.75)}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.links a{background:rgba(255,255,255,.7);padding:11px 22px;border-radius:999px;font-weight:500;font-size:.95rem;transition:background .2s,transform .2s}
+.links a:hover{background:#fff;transform:translateY(-2px)}
+footer{padding:40px 0 48px;text-align:center;color:var(--muted);font-size:.85rem}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:40px}
+  .me{max-width:260px}
+  .row{grid-template-columns:1fr;gap:4px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery figure:nth-child(n){grid-column:span 1}
+  .gallery figure:nth-child(n) .ph{aspect-ratio:4/3}
+  .interests{grid-template-columns:1fr 1fr}
+  .logo{display:none}
+  section{padding-top:64px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#about" class="logo">Olya Abbasi</a>
+    <div class="menu">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about" class="hero" style="padding-top:64px">
+    <div>
+      <h1>Hi, I’m Olya.</h1>
+      <p>Computer engineering student who loves building things people can use, from farm-friendly web apps to robots. happy to be around people.</p>
+      <div class="btns">
+        <a class="btn main" href="#gallery">See my work</a>
+        <a class="btn soft" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    
+    <div class="ph me"><span>Your photo</span><img src="images/me.jpg" alt="Portrait of Your Name" onerror="this.remove()"></div>
+  </section>
+
+  <!-- EXPERIENCE + EDUCATION -->
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <div class="row">
+      <div class="when">2026 – Present</div>
+      <div>
+        <h3>R&amp;D Intern</h3>
+        <div class="org">KavoshPazhuhan Iranian</div>
+        <ul>
+          <li>Designed the UI/UX and developed the front-end of a web app to support farmers</li>
+          <li>Deployed the web app</li>
+          <li>Developed a usability-testing tool to evaluate the web app</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2025 – 2026</div>
+      <div>
+        <h3>Research and Development Member</h3>
+        <div class="org">Association of Robotics, Shiraz University of Technology</div>
+        <ul>
+          <li>Researched and designed the “Shadow Day” program, enabling students to visit companies and meet industry mentors</li>
+          <li>Designed an educational framework for robotics team training based on Scrum</li>
+          <li>Designed and organized a one-day electronics workshop</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="when">2024 – 2025</div>
+      <div>
+        <h3>Co-Founder</h3>
+        <div class="org">Association of Robotics (AOR), Shiraz University of Technology</div>
+        <ul>
+          <li>Planned and managed AOR programs and executive activities</li>
+          <li>Designed the AOR logo using Adobe Photoshop and Illustrator</li>
+          <li>Designed promotional posters in Photoshop and the website UI/UX in Adobe XD</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Education</h3>
+    <div class="row">
+      <div class="when">2023 - present</div>
+      <div>
+        <h3>Bachelor of Computer Engineering</h3>
+        <div class="org">Shiraz University of Technology</div>
+      </div>
+    </div>
+
+    <h3 class="sub">Projects</h3>
+    <div class="row">
+      <div class="when"></div>
+      <div>
+        <ul>
+          <li>Project Manager of MathBot, a website developed for ICPC competitions</li>
+          <li>Image processing module for an autonomous car robot using OpenCV</li>
+          <li>Customizable browser-based game using HTML, CSS, Batch Script, and Adobe XD</li>
+          <li>Scavenger hunt game with puzzle and challenge design</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <!-- Put images in images/ and match the file names, or replace the src values -->
+    <div class="gallery">
+      <figure>
+        <div class="ph"><span>Project photo</span><img src="images/work-1.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>scavenger hunt's team board, i was in the R&D team</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><span>Project photo</span><img src="images/work-2.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>me as one of the organizers in electronic workshop.</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><span>Project photo</span><img src="images/work-3.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>me and our autonomouse car robot in competition</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><span>Project photo</span><img src="images/work-4.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>me designing logo for Association of Robotics while others where building a robot, 11 PM </figcaption>
+      </figure>
+      <figure>
+        
+     <!-- <figure>
+        <div class="ph"><span>Project photo</span><img src="images/work-6.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>Write a short caption here.</figcaption>
+      </figure>
+<figure>
+        <div class="ph"><span>Project photo</span><img src="images/work-7.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>Write a short caption here.</figcaption>
+      </figure>  -->
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <h2>Interests</h2>
+    <div class="interests">
+      <figure>
+        <div class="ph"><span>Photo</span><img src="images/interest-1.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>Exploring nature</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><span>Photo</span><img src="images/interest-2.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>Roller skating</figcaption>
+      </figure>
+
+      <figure>
+        <div class="ph"><span>Photo</span><img src="images/interest-3.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>Making random things</figcaption>
+      </figure>
+      <figure>
+        <div class="ph"><span>Photo</span><img src="images/interest-4.jpg" alt="" onerror="this.remove()"></div>
+        <figcaption>Getting people together for group activities</figcaption>
+      </figure> 
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact">
+      <h2>Let’s talk</h2>
+      <p>Have a project, an idea, or just want to say hi? Reach out any way you like.</p>
+      <div class="links">
+        <a href="https://t.me/olyaabbasi" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://www.linkedin.com/in/olya-abbasi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/o-lieh" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:olia7nr@gmail.com">Email</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© <span id="year"></span> Olya Abbasi</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // highlight the menu link of the section currently in view
+  const links = document.querySelectorAll('.menu a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => s && io.observe(s));
+</script>
+</body>
+</html>
